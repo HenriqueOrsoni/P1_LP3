@@ -1,0 +1,12 @@
+# IDEs
+.vscode/
+.agent/
+.gemini/
+
+# Compilados
+*.class
+bin/
+
+# Logs e Temporários
+*.log
+tmp/
