@@ -26,8 +26,10 @@ public class FuncionarioHandler implements HttpHandler {
             response = "[" + FuncionarioRepository.listarTodos().stream()
                 .map(Funcionario::toJson).collect(Collectors.joining(",")) + "]";
         } else if (method.equalsIgnoreCase("POST")) {
-            String body = new BufferedReader(new InputStreamReader(exchange.getRequestBody()))
-                    .lines().collect(Collectors.joining("\n"));
+            String body;
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(exchange.getRequestBody()))) {
+                body = reader.lines().collect(Collectors.joining("\n"));
+            }
             Funcionario novo = parseFuncionario(body);
             FuncionarioRepository.adicionar(novo);
             response = "{\"message\":\"Salvo\"}";
